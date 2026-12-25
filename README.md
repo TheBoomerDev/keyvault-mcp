@@ -1,7 +1,7 @@
 # Keyvault MCP — broker de secretos para agentes
 
 > **Tipo:** potencial proyecto open source local-first + SaaS posterior.  
-> **Estado:** dossier de descubrimiento; revisión de perfiles y decisiones pendientes. Sin código ni checkout Git.  
+> **Estado:** dossier de diseño con revisión de perfiles y decisiones del titular aplicadas (2026-12-25); repo privado `TheBoomerDev/keyvault-mcp` con OpenAPI y gate de CI. Sin código todavía.  
 > **Actualizado:** 2026-12-25.
 
 ## Concepto

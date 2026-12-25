@@ -60,7 +60,7 @@ Revisiones de las tareas `t_f8f57a80` (producto/arquitectura), `t_56b87818` (eco
 - **P0-3 (MVP ancho):** resuelto en D-02 / `SPEC.md` §1.1. v0.1 = un flujo vertical (`secreto → grant de un uso → operación HTTP tipada → resultado saneado`) con MCP stdio y Console mínima; el resto pasa a fases con gates.
 - **P1-6 (economía hipotética):** resuelto como hipótesis de trabajo en D-09/D-10 y `docs/WALLET_ECONOMICS_REVIEW.md`: `$0.0001` unidad interna provisional, `$5` mínimo de pack del piloto, `$1` solo experimento acotado; medir coste/payment mix/refunds antes de precios públicos.
 - **Licencia:** D-07 decidida: Apache-2.0 para core/runtime/MCP/console local/API; `cloud-control-plane` separado; revisión legal y provenance antes del release. `openapi.yaml` queda sin warnings de Redocly.
-- **Gate de CI:** `scripts/check_contract.sh` (Redocly + grep de coherencia) y `.github/workflows/docs-ci.yml`; pendiente de existir repositorio Git para ejecutarse en remoto (el gate se corrió en local).
+- **Gate de CI:** `scripts/check_contract.sh` (Redocly + grep de coherencia) y `.github/workflows/docs-ci.yml`; repo privado `TheBoomerDev/keyvault-mcp` creado y workflow `docs-contract` en verde (runs `51783870931` y `51783946970`).
 
 ## Estado de cierre (2026-12-25)
 

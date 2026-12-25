@@ -44,4 +44,4 @@ Documentación neutral MCP + examples para clientes distintos; plantilla de CI s
 
 ## Gate
 
-Revisión de licencia, provenance y riesgo de distribución antes de primer release; auditoría independiente de vault/executor antes de marcar beta. El proyecto aún no tiene código ni repo Git.
+Revisión de licencia, provenance y riesgo de distribución antes de primer release; auditoría independiente de vault/executor antes de marcar beta. El repo privado `TheBoomerDev/keyvault-mcp` ya existe con el dossier y el gate de CI; aún no hay código.
