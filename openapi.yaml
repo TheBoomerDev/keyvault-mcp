@@ -1,0 +1,604 @@
+openapi: 3.1.0
+info:
+  title: Keyvault API
+  version: 0.2.0
+  license:
+    name: Apache-2.0
+    identifier: Apache-2.0
+  description: >-
+    Draft contract for credential access broker. Secrets are never returned by API.
+    Core local mode can run without Clerk, Stripe, or a model. SaaS server URLs below
+    are reserved placeholders and are not deployed.
+servers:
+  - url: http://127.0.0.1:8787
+    description: Local loopback prototype only
+  - url: https://api.keyvault.invalid
+    description: Reserved SaaS placeholder; not deployed
+security: []
+paths:
+  /v1/agents/me:
+    get:
+      operationId: getAgentIdentity
+      x-keyvault-allowed-states: [unclaimed, claimed]
+      summary: Read the authenticated workload identity
+      security:
+        - WorkloadBearer: []
+      responses:
+        '200':
+          description: Safe agent identity and scopes
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgentIdentity'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /v1/credentials:
+    get:
+      operationId: listVisibleCredentials
+      x-keyvault-allowed-states: [claimed]
+      summary: List only policy-visible credential references and metadata
+      security:
+        - WorkloadBearer: []
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 25
+        - name: cursor
+          in: query
+          schema:
+            type: string
+            maxLength: 256
+      responses:
+        '200':
+          description: Filtered page; never contains a credential value
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CredentialPage'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /v1/executions:
+    post:
+      operationId: requestExecution
+      x-keyvault-allowed-states: [claimed]
+      summary: Request an allowlisted operation using a credential grant
+      security:
+        - WorkloadBearer: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExecutionRequest'
+      responses:
+        '202':
+          description: Accepted, pending approval or execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExecutionReceipt'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '402':
+          description: SaaS only. Insufficient wallet balance; operation was not executed. Local mode does not meter or return this status.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          $ref: '#/components/responses/Denied'
+        '409':
+          description: Idempotency key reused with a different request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '429':
+          description: Rate or usage limit reached
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /v1/executions/{executionId}:
+    get:
+      operationId: getExecutionStatus
+      x-keyvault-allowed-states: [claimed]
+      summary: Read a safe status and sanitized result for an execution
+      security:
+        - WorkloadBearer: []
+      parameters:
+        - name: executionId
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: '^exec_[A-Za-z0-9_-]{8,64}$'
+      responses:
+        '200':
+          description: Execution status; result must be redacted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExecutionReceipt'
+        '404':
+          description: Not found or not visible to this identity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /v1/approvals:
+    post:
+      operationId: requestApproval
+      x-keyvault-allowed-states: [claimed]
+      summary: Request human review; this endpoint never approves
+      security:
+        - WorkloadBearer: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [execution_id]
+              properties:
+                execution_id:
+                  type: string
+                  pattern: '^exec_[A-Za-z0-9_-]{8,64}$'
+                requested_ttl_seconds:
+                  type: integer
+                  minimum: 60
+                  maximum: 86400
+      responses:
+        '202':
+          description: Approval request created for the human console
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApprovalReceipt'
+        '403':
+          $ref: '#/components/responses/Denied'
+  /v1/approvals/{approvalId}:
+    get:
+      operationId: getApproval
+      x-keyvault-allowed-states: [claimed]
+      summary: Read the caller's own safe approval status
+      security:
+        - WorkloadBearer: []
+      parameters:
+        - name: approvalId
+          in: path
+          required: true
+          schema:
+            type: string
+            minLength: 8
+            maxLength: 128
+      responses:
+        '200':
+          description: Safe status; no secret values or cross-tenant details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApprovalReceipt'
+        '403':
+          $ref: '#/components/responses/Denied'
+        '404':
+          description: Not found for this workload identity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /v1/agents/invitations:
+    x-keyvault-deployment: saas-only
+    servers:
+      - url: https://api.keyvault.invalid
+        description: Reserved SaaS placeholder; not deployed
+    post:
+      operationId: createAgentInvitation
+      summary: Human-only one-time invitation to bootstrap a workload identity
+      description: Requires an authenticated owner/admin of the workspace. Returns a one-time enrollment_token shown once and stored hashed; the invitation is revocable and rate-limited.
+      security:
+        - HumanSession: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                label:
+                  type: string
+                  maxLength: 120
+                ttl_seconds:
+                  type: integer
+                  minimum: 60
+                  maximum: 86400
+                  default: 900
+      responses:
+        '201':
+          description: Invitation created; enrollment_token is shown once
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [invitation_id, enrollment_token, expires_at]
+                properties:
+                  invitation_id:
+                    type: string
+                  enrollment_token:
+                    type: string
+                    description: One-time secret; never logged or returned again
+                  expires_at:
+                    type: string
+                    format: date-time
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '403':
+          $ref: '#/components/responses/Denied'
+        '429':
+          description: Invitation rate limit reached for this human or workspace
+  /v1/agents/enroll:
+    x-keyvault-deployment: saas-only
+    servers:
+      - url: https://api.keyvault.invalid
+        description: Reserved SaaS placeholder; not deployed
+    post:
+      operationId: enrollAgent
+      summary: Redeem a one-time invitation for an unclaimed workload identity
+      description: The only unauthenticated SaaS endpoint. On success it creates the identity in unclaimed state bound to the inviting workspace, with scope agent:self only.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [enrollment_token]
+              properties:
+                enrollment_token:
+                  type: string
+                  maxLength: 256
+                agent_label:
+                  type: string
+                  maxLength: 120
+      responses:
+        '201':
+          description: Workload identity created in unclaimed state; workload_token is shown once
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [agent_id, status, scopes, workload_token]
+                properties:
+                  agent_id:
+                    type: string
+                  status:
+                    type: string
+                    const: unclaimed
+                  scopes:
+                    type: array
+                    items:
+                      type: string
+                  workload_token:
+                    type: string
+                    description: One-time credential; agent:self scope only until claimed
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '409':
+          description: Invitation expired, already used, or revoked (no mutation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '429':
+          description: Enrollment rate limit reached
+  /v1/agents/claims:
+    x-keyvault-deployment: saas-only
+    servers:
+      - url: https://api.keyvault.invalid
+        description: Reserved SaaS placeholder; not deployed
+    post:
+      operationId: createAgentClaim
+      x-keyvault-allowed-states: [unclaimed]
+      summary: Create a short-lived claim challenge for an unclaimed agent
+      description: Allowed only while agent status is unclaimed. The challenge is one-time, revocable and is not an access token, grant or purchase consent.
+      security:
+        - WorkloadBearer: []
+      responses:
+        '4XX':
+          description: Client or server error (401 missing/invalid workload token, 403 insufficient scope, 429 rate limit)
+        '201':
+          description: Opaque, single-use, short-lived human claim handle
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [claim_id, expires_at]
+                properties:
+                  claim_id:
+                    type: string
+                    description: Opaque handle; not an auth token and not a purchase consent
+                  expires_at:
+                    type: string
+                    format: date-time
+  /v1/agents/claims/redeem:
+    x-keyvault-deployment: saas-only
+    servers:
+      - url: https://api.keyvault.invalid
+        description: Reserved SaaS placeholder; not deployed
+    post:
+      operationId: redeemAgentClaim
+      summary: Human-only claim redemption; does not create permissions or purchase credits
+      description: Requires a HumanSession from the same workspace that issued the invitation. Transitions unclaimed to claimed, invalidating pending challenges; grants and balance are unchanged.
+      security:
+        - HumanSession: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [claim_id]
+              properties:
+                claim_id:
+                  type: string
+                  maxLength: 256
+      responses:
+        '200':
+          description: Agent linked to human workspace; grants remain unchanged
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgentIdentity'
+        '409':
+          description: Expired, already redeemed, or revoked claim
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+  /v1/wallet:
+    x-keyvault-deployment: saas-only
+    servers:
+      - url: https://api.keyvault.invalid
+        description: Reserved SaaS placeholder; not deployed
+    get:
+      operationId: getWallet
+      x-keyvault-allowed-states: [claimed]
+      summary: Read wallet balance and spending limits
+      security:
+        - WorkloadBearer: []
+      responses:
+        '4XX':
+          description: Client or server error (401 missing/invalid workload token, 403 insufficient scope, 429 rate limit)
+        '200':
+          description: Balance and limits only; no payment instrument details
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [currency, available_units, unit_value, billing_enabled]
+                properties:
+                  currency:
+                    type: string
+                    const: USD
+                  available_units:
+                    type: integer
+                    minimum: 0
+                  unit_value:
+                    type: string
+                    const: '0.0001'
+                  billing_enabled:
+                    type: boolean
+  /v1/human/approvals/{approvalId}/decision:
+    post:
+      operationId: decideApproval
+      summary: Human console action; step-up auth required, never exposed as MCP tool
+      security:
+        - HumanSession: []
+      parameters:
+        - name: approvalId
+          in: path
+          required: true
+          schema:
+            type: string
+            minLength: 8
+            maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [decision]
+              properties:
+                decision:
+                  type: string
+                  enum: [approve_once, deny]
+                expires_in_seconds:
+                  type: integer
+                  minimum: 60
+                  maximum: 86400
+      responses:
+        '200':
+          description: Recorded human decision; audit event created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApprovalReceipt'
+        '403':
+          $ref: '#/components/responses/Denied'
+components:
+  securitySchemes:
+    WorkloadBearer:
+      type: http
+      scheme: bearer
+      bearerFormat: opaque short-lived workload token
+      description: Agent identity; not a Clerk user JWT and not a vault key
+    HumanSession:
+      type: http
+      scheme: bearer
+      bearerFormat: Clerk session JWT
+      description: Server verifies issuer/audience and step-up state before sensitive actions
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema:
+        type: string
+        minLength: 16
+        maxLength: 128
+  schemas:
+    AgentIdentity:
+      type: object
+      additionalProperties: false
+      required: [agent_id, status, scopes]
+      properties:
+        agent_id:
+          type: string
+        status:
+          type: string
+          enum: [unclaimed, claimed, suspended, revoked]
+        scopes:
+          type: array
+          items:
+            type: string
+    CredentialReference:
+      type: object
+      additionalProperties: false
+      required: [credential_id, alias, kind]
+      properties:
+        credential_id:
+          type: string
+        alias:
+          type: string
+          maxLength: 120
+        kind:
+          type: string
+          maxLength: 80
+        labels:
+          type: array
+          maxItems: 20
+          items:
+            type: string
+            maxLength: 80
+    CredentialPage:
+      type: object
+      additionalProperties: false
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CredentialReference'
+        next_cursor:
+          type: [string, 'null']
+    ExecutionRequest:
+      type: object
+      additionalProperties: false
+      required: [credential_id, operation, purpose]
+      properties:
+        credential_id:
+          type: string
+        purpose:
+          type: string
+          minLength: 8
+          maxLength: 500
+          description: Human-readable context; never used as authorization
+        operation:
+          type: object
+          additionalProperties: false
+          required: [kind, method, path]
+          properties:
+            kind:
+              const: http_request
+            method:
+              type: string
+              enum: [GET, POST, PUT, PATCH, DELETE]
+            path:
+              type: string
+              pattern: '^/[A-Za-z0-9/_{}.-]*$'
+            body:
+              type: [object, 'null']
+              maxProperties: 100
+    ExecutionReceipt:
+      type: object
+      additionalProperties: false
+      required: [execution_id, status, estimated_units]
+      properties:
+        execution_id:
+          type: string
+        status:
+          type: string
+          enum: [pending_approval, queued, running, succeeded, failed, denied, expired]
+        estimated_units:
+          type: integer
+          minimum: 0
+        result:
+          description: Sanitized output only; plaintext secrets are forbidden
+          type: [object, string, 'null']
+        created_at:
+          type: string
+          format: date-time
+    ApprovalReceipt:
+      type: object
+      additionalProperties: false
+      required: [approval_id, status, expires_at]
+      properties:
+        approval_id:
+          type: string
+        status:
+          type: string
+          enum: [pending, approved_once, denied, expired, revoked]
+        expires_at:
+          type: string
+          format: date-time
+    Problem:
+      type: object
+      additionalProperties: false
+      required: [type, title, status]
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+          maxLength: 200
+        status:
+          type: integer
+        request_id:
+          type: string
+    InvalidRequest:
+      $ref: '#/components/schemas/Problem'
+  responses:
+    Unauthorized:
+      description: Missing or invalid identity
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    InvalidRequest:
+      description: Invalid request shape
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Denied:
+      description: Policy denied this operation
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
