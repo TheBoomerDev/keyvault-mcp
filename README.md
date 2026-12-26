@@ -1,7 +1,7 @@
 # Keyvault MCP — broker de secretos para agentes
 
 > **Tipo:** potencial proyecto source-available local-first + SaaS posterior (PolyForm Noncommercial 1.0.0; uso comercial negociable).  
-> **Estado:** dossier de diseño con revisión de perfiles y decisiones del titular aplicadas (2026-12-25); repo privado `TheBoomerDev/keyvault-mcp` con OpenAPI y gate de CI. Sin código todavía.  
+> **Estado:** dossier de diseño con revisión de perfiles y decisiones del titular aplicadas (2026-12-25); repo público `TheBoomerDev/keyvault-mcp` con OpenAPI y gate de CI. Sin código todavía.  
 > **Actualizado:** 2026-12-25.
 
 ## Concepto
@@ -66,4 +66,4 @@ A ese unit price, `$1` equivale a 10.000 acciones; una referencia publicada por 
 
 El dossier no prueba seguridad, viabilidad de mercado, rentabilidad, compatibilidad de licencia ni conformidad legal. El modo self-host no protege frente a root, malware o procesos comprometidos en el mismo usuario. No migrar secretos reales ni conectar cuentas de cobro hasta superar sus gates.
 
-Verificación (2026-12-25): repo privado `TheBoomerDev/keyvault-mcp` (owner `TheBoomerDev`, `private=true`), remoto `origin` y workflow `docs-contract` en verde; verificado por API de GitHub (`gh repo`/`gh api`) y `gh run watch` (runs `51783870931`, `51783946970`, `51784033442`).
+Verificación (2026-12-25): repo público `TheBoomerDev/keyvault-mcp` (owner `TheBoomerDev`), remoto `origin` y workflow `docs-contract` en verde; verificado por API de GitHub (`gh repo`/`gh api`) y `gh run watch` (runs `51783870931`, `51783946970`, `51784033442`, `51915315147`).
