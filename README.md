@@ -27,6 +27,7 @@ A ese unit price, `$1` equivale a 10.000 acciones; una referencia publicada por 
 
 ## Mapa de documentos
 
+- **API Reference (Scalar, GitHub Pages):** https://theboomerdev.github.io/keyvault-mcp/ — renderiza [`openapi.yaml`](./openapi.yaml) v0.3.0.
 - [`INDEX_AGENT.md`](./INDEX_AGENT.md) — navegación condensada para agentes.
 - [`SPEC.md`](./SPEC.md) — source of truth de producto y seguridad.
 - [`CASOS_DE_USO.md`](./CASOS_DE_USO.md) — flujos de actor.
