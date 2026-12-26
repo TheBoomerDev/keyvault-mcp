@@ -39,7 +39,7 @@ El header `Idempotency-Key` (requerido, 16-128 caracteres) es el mecanismo de id
 Rutas candidatas del contrato HTTP:
 - `GET /v1/agents/me` y `GET /v1/credentials` — identidad y referencias visibles; la lista ya filtra a lo visible por política, sin parámetro `visible_to_me`.
 - `POST /v1/executions`, `GET /v1/executions/{executionId}` — ejecutar una operación tipada y leer estado.
-- `POST /v1/approvals`, `GET /v1/approvals/{approvalId}` — pedir revisión y leer solo el estado propio; approve/deny solo en Human Console con user auth + step-up.
+- `POST /v1/approvals`, `GET /v1/approvals/{approvalId}` — pedir revisión y leer solo el estado propio; la decisión approve/deny se expone en Human Console como `POST /v1/human/approvals/{approvalId}/decision` (`HumanSession` + step-up), nunca como tool MCP.
 - `POST /v1/agents/invitations`, `POST /v1/agents/enroll` — SaaS-only: invitación humana one-time y canje por identidad `unclaimed` (scope `agent:self`), con `x-keyvault-deployment: saas-only` y server SaaS.
 - `POST /v1/agents/claims`, `POST /v1/agents/claims/redeem` — SaaS-only, nunca habilitadas por el servidor local; marcadas en `openapi.yaml` con `x-keyvault-deployment: saas-only` y server SaaS.
 - `GET /v1/wallet` — SaaS-only; marcada con `x-keyvault-deployment: saas-only` y server SaaS. Compras y autoRefill permanecen human-only; no hay tool MCP de compra.
