@@ -27,8 +27,8 @@ Dossier only, no implementation and no live billing. Esta unidad viene después 
 | `GET /v1/agents/me` | sí | sí | no (token rechazado) |
 | `POST /v1/agents/claims` | sí | no | no |
 | `GET /v1/credentials` | no | sí, filtrado por policy | no |
-| `POST /v1/executions`, `GET /v1/executions/{id}` | no | sí, con grant válido | no |
-| `POST /v1/approvals`, `GET /v1/approvals/{id}` | no | sí, con grant válido | no |
+| `POST /v1/executions`, `GET /v1/executions/{executionId}` | no | sí, con grant válido | no |
+| `POST /v1/approvals`, `GET /v1/approvals/{approvalId}` | no | sí, con grant válido | no |
 | `GET /v1/wallet` | no | sí (SaaS) | no |
 | Grants, bonus o wallet pre-claim | no | — | no |
 

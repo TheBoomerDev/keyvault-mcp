@@ -20,7 +20,7 @@ This is a checklist for future evidence. It does not assert that the controls ha
 
 ## OSS supply chain
 - [ ] Third-party asset/dependency license inventory and provenance.
-- [ ] OSS license chosen with counsel; inbound contribution policy and patent terms reviewed.
+- [ ] Source-available license (PolyForm Noncommercial 1.0.0) and commercial license terms reviewed with counsel; inbound contribution/patent policy defined.
 - [ ] SBOM, reproducible build, signed tags/artifacts and checksum published.
 - [ ] Public security policy and vulnerability disclosure contact.
 

@@ -13,7 +13,7 @@ Los agentes necesitan usar credenciales en tareas concretas, pero entregarles va
 
 ## Propuesta
 
-Core open source local-first, con adapters MCP portables y una consola humana. El SaaS añade identidad, aislamiento multi-tenant, auditoría gestionada y consumo prepago. El LLM nunca es parte del plano de confianza ni define autorización.
+Core source-available local-first (PolyForm Noncommercial 1.0.0; uso comercial con licencia negociada), con adapters MCP portables y una consola humana. El SaaS añade identidad, aislamiento multi-tenant, auditoría gestionada y consumo prepago. El LLM nunca es parte del plano de confianza ni define autorización.
 
 ## Requisitos funcionales
 

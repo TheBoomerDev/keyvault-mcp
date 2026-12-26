@@ -66,4 +66,4 @@ Stripe documenta que Billing Credits se aplican a suscripciones con precios medi
 
 ## Gates sin cerrar
 
-Mercado/competidores y disposición a pagar; país y entidad vendedora; moneda/IVA; precio y comisiones reales; obligaciones sobre créditos sin caducidad; ToS de Stripe; modelo exacto de bonus; revisión legal de la licencia (Apache-2.0 decidida en D-07); SLOs y coste de seguridad/soporte. Requieren datos/revisión experta antes de cobro real.
+Mercado/competidores y disposición a pagar; país y entidad vendedora; moneda/IVA; precio y comisiones reales; obligaciones sobre créditos sin caducidad; ToS de Stripe; modelo exacto de bonus; revisión legal de la licencia (PolyForm Noncommercial 1.0.0 decidida en D-07; licencia comercial negociable D-21); SLOs y coste de seguridad/soporte. Requieren datos/revisión experta antes de cobro real.

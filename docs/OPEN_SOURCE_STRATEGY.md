@@ -1,4 +1,4 @@
-# Open Source Strategy
+# Estrategia de apertura y licenciamiento (source-available)
 
 ## Objetivo
 
@@ -6,12 +6,12 @@ Que cualquier persona pueda self-hostear y auditar un gestor seguro de acceso pa
 
 ## Repositorio y paquetes propuestos
 
-- `core`: vault, policies, grants, audit y ejecución tipada; open source.
-- `mcp-stdio`: adapter local; open source.
-- `api`: contrato OpenAPI y casos de uso comunes; open source salvo que el threat model exija separar un servicio SaaS específico.
-- `console-local`: UI humana local; open source.
-- `cloud-control-plane`: SaaS tenant/workload/billing, separado de runtime local. Si parte del servicio es cerrado, declararlo claramente y no simular una licencia abierta.
-- `integrations`: adapters pequeños revisables, permisos explícitos y test vectors sin secretos reales.
+- `core`: vault, policies, grants, audit y ejecución tipada; source-available (PolyForm Noncommercial 1.0.0).
+- `mcp-stdio`: adapter local; source-available (PolyForm Noncommercial 1.0.0).
+- `api`: contrato OpenAPI y casos de uso comunes; source-available (PolyForm Noncommercial 1.0.0) salvo que el threat model exija separar un servicio SaaS específico.
+- `console-local`: UI humana local; source-available (PolyForm Noncommercial 1.0.0).
+- `cloud-control-plane`: SaaS tenant/workload/billing, separado de runtime local. Su licencia se declara explícitamente (no se simula una licencia abierta).
+- `integrations`: adapters pequeños revisables, permisos explícitos y test vectors sin secretos reales; PolyForm Noncommercial 1.0.0.
 
 ## Distribución
 
@@ -21,9 +21,9 @@ Que cualquier persona pueda self-hostear y auditar un gestor seguro de acceso pa
 4. Registro público de vulnerabilidades y matriz de plataformas probadas.
 5. Instalación default local-only; README explica socket/loopback, backups y límite ante malware/root.
 
-## Licencia (decidida 2026-12-25)
+## Licencia (decidida 2026-12-25; actualizada a no comercial)
 
-Apache-2.0 para `core`, `mcp-stdio`, `api`, `console-local` e `integrations`: permisiva, con concesión expresa de patentes. `cloud-control-plane` es un despliegue separado; si se mantiene cerrado se declara explícitamente y no se simula una licencia abierta. Contribuciones con DCO y provenance conservada. El titular aprobó esta dirección; queda revisión legal y de provenance antes del primer release público.
+PolyForm Noncommercial 1.0.0 (`SPDX: PolyForm-Noncommercial-1.0.0`) para `core`, `mcp-stdio`, `api`, `console-local`, `integrations` y la documentación: **source-available**, uso no comercial permitido (investigación, estudio, proyectos personales, docencia, organismos sin ánimo de lucro). **Cualquier uso comercial —producto o servicio de pago, SaaS gestionado, distribución comercial o integración en una oferta comercial— requiere una licencia comercial separada negociada y por escrito con el titular (`@TheBoomerDev` en GitHub; ver `COMMERCIAL-LICENSE.md`).** Contribuciones con DCO y provenance conservada; el titular no relicencia contribuciones a términos comerciales sin acuerdo con sus autores. `cloud-control-plane` es un despliegue separado y su licencia se declara explícitamente. Queda revisión legal y de provenance antes del primer release público.
 
 ## Frontera cloud
 
@@ -44,4 +44,4 @@ Documentación neutral MCP + examples para clientes distintos; plantilla de CI s
 
 ## Gate
 
-Revisión de licencia, provenance y riesgo de distribución antes de primer release; auditoría independiente de vault/executor antes de marcar beta. El repo privado `TheBoomerDev/keyvault-mcp` ya existe con el dossier y el gate de CI; aún no hay código.
+Revisión legal de PolyForm Noncommercial 1.0.0 y del texto de licencia comercial, provenance y riesgo de distribución antes de primer release; auditoría independiente de vault/executor antes de marcar beta. El repo privado `TheBoomerDev/keyvault-mcp` ya existe con el dossier y el gate de CI; aún no hay código.

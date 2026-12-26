@@ -3,8 +3,8 @@ info:
   title: Keyvault API
   version: 0.2.0
   license:
-    name: Apache-2.0
-    identifier: Apache-2.0
+    name: PolyForm Noncommercial 1.0.0
+    identifier: PolyForm-Noncommercial-1.0.0
   description: >-
     Draft contract for credential access broker. Secrets are never returned by API.
     Core local mode can run without Clerk, Stripe, or a model. SaaS server URLs below

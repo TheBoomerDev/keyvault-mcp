@@ -50,7 +50,7 @@ Spec usa bearer workload/human tokens diferenciados, scoping e idempotency heade
 
 ## Scalar y estado del contrato
 
-Una sola fuente: `openapi.yaml`, revisado junto con API; Scalar debe renderizar ese archivo. Los endpoints comunes admiten server local y SaaS placeholder; cada path solo cloud fija su `servers` y lleva `x-keyvault-deployment: saas-only`. Esas rutas no existen en self-host. Redocly valida el contrato (`npx @redocly/cli lint openapi.yaml`) sin warnings; `info.license` es Apache-2.0 (D-07, 2026-12-25). El gate vive en `scripts/check_contract.sh` y `.github/workflows/docs-ci.yml`. No hay implementación ejecutable ni despliegue de `/docs`.
+Una sola fuente: `openapi.yaml`, revisado junto con API; Scalar debe renderizar ese archivo. Los endpoints comunes admiten server local y SaaS placeholder; cada path solo cloud fija su `servers` y lleva `x-keyvault-deployment: saas-only`. Esas rutas no existen en self-host. Redocly valida el contrato (`npx @redocly/cli lint openapi.yaml`) sin warnings; `info.license` es PolyForm Noncommercial 1.0.0 (SPDX `PolyForm-Noncommercial-1.0.0`; D-07, 2026-12-25). El gate vive en `scripts/check_contract.sh` y `.github/workflows/docs-ci.yml`. No hay implementación ejecutable ni despliegue de `/docs`.
 
 ## Aprobación humana
 

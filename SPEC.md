@@ -38,8 +38,8 @@ Una credencial tiene `id`, `workspace_id`, `provider/type`, `label`, `ciphertext
 
 ## 5. Wallet y precios — hipótesis SaaS, fuera del piloto local
 
-- Precio nominal propuesto: `$0.0001` por acción facturable. El ledger usaría enteros; no se ha demostrado margen ni coste por operación.
-- Packs propuestos: `$1/$5/$10`, equivalentes a 10.000/50.000/100.000 acciones nominales. Finanzas recomienda probar `$5` como mínimo de tarjeta; el pack de `$1` queda para un experimento acotado o un método de menor coste.
+- Unidad interna `$0.0001` por acción facturable (D-09, decidida 2026-12-25 como hipótesis de trabajo): no es precio público ni cargo Stripe unitario. El ledger usaría enteros; no se ha demostrado margen ni coste por operación.
+- Packs `$1/$5/$10`, equivalentes a 10.000/50.000/100.000 acciones nominales. `$5` es el mínimo de tarjeta del piloto (D-10, decidido 2026-12-25); el pack de `$1` queda solo para un experimento acotado o un método de pago de menor coste.
 - No cobrar denegaciones, validaciones fallidas, lectura de metadatos ni reintentos idempotentes. Definir la unidad de acción antes de cobrar.
 - Saldo pagado, promocional y pendiente se separan en el ledger. Las reglas de caducidad, reembolso, cierre y jurisdicción siguen abiertas.
 - AutoRefill exige consentimiento humano, umbral, límite por ciclo, avisos y cancelación simple. No se activa ni modifica por MCP.
@@ -68,7 +68,7 @@ Monorepo con core/SDK/API, adaptadores MCP stdio y HTTP, UI humana y servicio Sa
 
 ## 9. Licencia y monetización
 
-Licencia decidida (D-07, 2026-12-25): Apache-2.0 para core/runtime/MCP/console local/API; `cloud-control-plane` es un despliegue separado. Queda revisión legal y de provenance antes del primer release público; evitar relicenciar contribuciones sin derechos. SaaS cobra por uso de acciones y servicios gestionados; verificar costes de Stripe, soporte, almacenamiento, KMS, tráfico, devoluciones, fraude e impuestos antes de fijar precio definitivo.
+Licencia decidida (D-07/D-21, 2026-12-25): PolyForm Noncommercial 1.0.0 (source-available) para core/runtime/MCP/console local/API/integrations; uso no comercial permitido. Cualquier uso comercial requiere una licencia separada negociada y por escrito con el titular (`@TheBoomerDev` en GitHub; `COMMERCIAL-LICENSE.md`). `cloud-control-plane` es un despliegue separado. Queda revisión legal y de provenance antes del primer release público; evitar relicenciar contribuciones sin derechos. SaaS cobra por uso de acciones y servicios gestionados; verificar costes de Stripe, soporte, almacenamiento, KMS, tráfico, devoluciones, fraude e impuestos antes de fijar precio definitivo.
 
 ## 10. Criterios de validación del piloto
 
@@ -86,4 +86,4 @@ Gestor de passwords general con autollenado de navegador; compartir secretos por
 
 ## 12. Decisiones abiertas
 
-Consultar `docs/DECISIONS.md`. A 2026-12-25 están decididas D-02 (MVP acotado), D-07 (Apache-2.0), D-09/D-10 (unidad y pack de piloto) y D-20 (bootstrap). Ninguna decisión autoriza despliegue, cobro real, publicación de repositorio, compra de dominio ni migración de secretos reales.
+Consultar `docs/DECISIONS.md`. A 2026-12-25 están decididas D-02 (MVP acotado), D-07 (PolyForm Noncommercial 1.0.0; licencia comercial negociable D-21), D-09/D-10 (unidad y pack de piloto) y D-20 (bootstrap). Ninguna decisión autoriza despliegue, cobro real, publicación de repositorio, compra de dominio ni migración de secretos reales.

@@ -1,6 +1,6 @@
 # Keyvault MCP — broker de secretos para agentes
 
-> **Tipo:** potencial proyecto open source local-first + SaaS posterior.  
+> **Tipo:** potencial proyecto source-available local-first + SaaS posterior (PolyForm Noncommercial 1.0.0; uso comercial negociable).  
 > **Estado:** dossier de diseño con revisión de perfiles y decisiones del titular aplicadas (2026-12-25); repo privado `TheBoomerDev/keyvault-mcp` con OpenAPI y gate de CI. Sin código todavía.  
 > **Actualizado:** 2026-12-25.
 
@@ -49,6 +49,7 @@ A ese unit price, `$1` equivale a 10.000 acciones; una referencia publicada por 
 - [`docs/AUDIT_CHECKLIST.md`](./docs/AUDIT_CHECKLIST.md) — checklist futuro; controles sin evidencia no se marcan aprobados.
 - [`docs/DECISIONS.md`](./docs/DECISIONS.md) — decisiones abiertas y owners.
 - [`scripts/check_contract.sh`](./scripts/check_contract.sh) — gate local: Redocly + coherencia mínima; CI en `.github/workflows/docs-ci.yml`.
+- [`LICENSE`](./LICENSE) — PolyForm Noncommercial 1.0.0; [`COMMERCIAL-LICENSE.md`](./COMMERCIAL-LICENSE.md) — uso comercial solo con licencia negociada con el titular.
 
 ## Coordinación
 
@@ -57,6 +58,12 @@ A ese unit price, `$1` equivale a 10.000 acciones; una referencia publicada por 
 - El perfil BoomerDev respondió además `PING-OK`; la revisión sustantiva está asociada a la tarea de producto/arquitectura, no a ese ping.
 - El board conserva las tareas de revisión y síntesis; el cierre de decisiones y verificación se sigue en el supergoal `keyvault-mcp-cierre-20261225` del perfil `bibliotecario`.
 
+## Licencia
+
+**PolyForm Noncommercial 1.0.0** (ver [`LICENSE`](./LICENSE)): uso no comercial (investigación, estudio, proyectos personales, docencia y organismos sin ánimo de lucro) permitido bajo esos términos. **Cualquier uso comercial requiere una licencia separada negociada y por escrito con el titular** ([`COMMERCIAL-LICENSE.md`](./COMMERCIAL-LICENSE.md); contacto `@TheBoomerDev` en GitHub). Contribuciones: DCO (`git commit -s`) y ver [`CONTRIBUTING.md`](./CONTRIBUTING.md).
+
 ## Límites
 
 El dossier no prueba seguridad, viabilidad de mercado, rentabilidad, compatibilidad de licencia ni conformidad legal. El modo self-host no protege frente a root, malware o procesos comprometidos en el mismo usuario. No migrar secretos reales ni conectar cuentas de cobro hasta superar sus gates.
+
+Verificación (2026-12-25): repo privado `TheBoomerDev/keyvault-mcp` (owner `TheBoomerDev`, `private=true`), remoto `origin` y workflow `docs-contract` en verde; verificado por API de GitHub (`gh repo`/`gh api`) y `gh run watch` (runs `51783870931`, `51783946970`, `51784033442`).
