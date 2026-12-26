@@ -7,7 +7,7 @@
 | D-01 | Boundary del producto | Core local-first + SaaS posterior con despliegue y claves separados | propuesta | BoomerDev decide categoría/producto |
 | D-02 | MVP | Alcance acotado a un flujo vertical: vault local + grant + 1 executor HTTP tipado + MCP stdio + Console mínima (SPEC §1.1) | **decidido** (titular, 2026-12-25) | Gate de piloto local |
 | D-03 | Entrega del secreto | Inyección por pipe/socket/SDK; nada de `get_secret` | criterio de seguridad | Security review + piloto |
-| D-04 | OpenAPI | OpenAPI 3.1 como contrato HTTP; Scalar lo renderiza | propuesta | API profile revisa antes de implementar |
+| D-04 | OpenAPI | OpenAPI 3.1 como contrato HTTP; Scalar lo renderiza | **decidido/aplicado** (titular, 2026-12-25): contrato `openapi.yaml` v0.3.0 con Redocly 0 warnings; Scalar sin desplegar | API profile + publicar `/docs` cuando se pida |
 | D-05 | Stack core | No fijar hasta spike criptográfico/distribución; TS para adapter es candidato | abierto | Arquitectura + benchmark de memoria/OS |
 | D-06 | Cifrado/KDF | AEAD + envelope/key wrapping; parámetros elegidos tras review | abierto | Especialista crypto/pentest |
 | D-07 | Licencia | PolyForm Noncommercial 1.0.0 (source-available) para core/runtime/MCP/console local/API/integrations; uso comercial solo con licencia separada negociada; cloud-control-plane separado | **decidido** (titular, 2026-12-25) | Legal + provenance antes del primer release |
@@ -22,7 +22,7 @@
 | D-16 | Claim agente | Challenge one-time; transferir titularidad no revela secreto ni compra | propuesta | Security + UX |
 | D-17 | Identity | Clerk solo persona; workload identity separada, revocable y scoped | propuesta | API/security |
 | D-18 | Tenant isolation | KMS envelope por tenant/vault, backend authZ por request | propuesta | Security review antes de SaaS |
-| D-19 | Server local vs SaaS | OpenAPI común admite ambos servers; claim/wallet llevan server SaaS explícito y no existen en self-host | propuesta | Re-lint API y revisar los warnings antes de publicar Scalar |
+| D-19 | Server local vs SaaS | OpenAPI común admite ambos servers; claim/wallet llevan server SaaS explícito y no existen en self-host | **decidido/aplicado** (titular, 2026-12-25): 5 paths `x-keyvault-deployment: saas-only` con server SaaS propio en `openapi.yaml` v0.3.0 | Lint en CI |
 | D-20 | Bootstrap de agente | Invitación humana one-time → `POST /v1/agents/enroll` → identidad `unclaimed` (scope `agent:self`, sin grants ni saldo) → claim humano → `claimed`. Sin alta anónima. Matriz y límites en `docs/SPEC_FUNCIONAL_SAAS.md` §S2 | **decidido** (titular, 2026-12-25) | Tests anti-abuso antes de SaaS beta |
 | D-21 | Licencia comercial | Negociación caso por caso con el titular (`@TheBoomerDev`, GitHub); sin tarifa pública; el permiso comercial solo existe por acuerdo escrito | **decidido** (titular, 2026-12-25) | Titular |
 

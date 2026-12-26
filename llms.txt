@@ -1,0 +1,18 @@
+# Keyvault MCP
+
+> Broker de secretos para agentes: el agente pide una operación tipada y el executor usa la credencial sin devolver el secreto. Dossier de diseño + contrato OpenAPI 3.1; sin código todavía.
+> Licencia: PolyForm Noncommercial 1.0.0 (source-available). Uso comercial: licencia separada negociada (`COMMERCIAL-LICENSE.md`).
+
+## Documentos
+- [SPEC.md](https://raw.githubusercontent.com/TheBoomerDev/keyvault-mcp/main/SPEC.md): alcance, modelo de seguridad y MVP v0.1.
+- [README.md](https://raw.githubusercontent.com/TheBoomerDev/keyvault-mcp/main/README.md): visión, mapa de documentos y límites.
+- [openapi.yaml](https://raw.githubusercontent.com/TheBoomerDev/keyvault-mcp/main/openapi.yaml): contrato OpenAPI 3.1 (12 operaciones `/v1`).
+- [docs/MCP_API_DOCS.md](https://raw.githubusercontent.com/TheBoomerDev/keyvault-mcp/main/docs/MCP_API_DOCS.md): tools MCP y rutas HTTP.
+- [docs/DECISIONS.md](https://raw.githubusercontent.com/TheBoomerDev/keyvault-mcp/main/docs/DECISIONS.md): decisiones D-01 a D-21 y su estado.
+- [docs/SECURITY.md](https://raw.githubusercontent.com/TheBoomerDev/keyvault-mcp/main/docs/SECURITY.md): amenazas, controles y go/no-go.
+- [docs/AUDIT_CHECKLIST.md](https://raw.githubusercontent.com/TheBoomerDev/keyvault-mcp/main/docs/AUDIT_CHECKLIST.md): gates futuros sin marcar.
+- [INDEX_AGENT.md](https://raw.githubusercontent.com/TheBoomerDev/keyvault-mcp/main/INDEX_AGENT.md): navegación condensada para agentes.
+
+## Límites
+- No hay implementación, tests ni despliegue; nada aquí prueba seguridad o rentabilidad.
+- Licencia comercial: [COMMERCIAL-LICENSE.md](https://raw.githubusercontent.com/TheBoomerDev/keyvault-mcp/main/COMMERCIAL-LICENSE.md). Contribuciones: [CLA.md](https://raw.githubusercontent.com/TheBoomerDev/keyvault-mcp/main/CLA.md).

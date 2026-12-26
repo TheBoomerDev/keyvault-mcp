@@ -50,6 +50,8 @@ A ese unit price, `$1` equivale a 10.000 acciones; una referencia publicada por 
 - [`docs/DECISIONS.md`](./docs/DECISIONS.md) — decisiones abiertas y owners.
 - [`scripts/check_contract.sh`](./scripts/check_contract.sh) — gate local: Redocly + coherencia mínima; CI en `.github/workflows/docs-ci.yml`.
 - [`LICENSE`](./LICENSE) — PolyForm Noncommercial 1.0.0; [`COMMERCIAL-LICENSE.md`](./COMMERCIAL-LICENSE.md) — uso comercial solo con licencia negociada con el titular.
+- [`CLA.md`](./CLA.md) — acuerdo de contribuidor (borrador, revisión legal pendiente); [`.github/SECURITY.md`](./.github/SECURITY.md) — política de reporte de seguridad.
+- [`llms.txt`](./llms.txt) — índice compacto para agentes/LLMs.
 
 ## Coordinación
 
@@ -60,7 +62,7 @@ A ese unit price, `$1` equivale a 10.000 acciones; una referencia publicada por 
 
 ## Licencia
 
-**PolyForm Noncommercial 1.0.0** (ver [`LICENSE`](./LICENSE)): uso no comercial (investigación, estudio, proyectos personales, docencia y organismos sin ánimo de lucro) permitido bajo esos términos. **Cualquier uso comercial requiere una licencia separada negociada y por escrito con el titular** ([`COMMERCIAL-LICENSE.md`](./COMMERCIAL-LICENSE.md); contacto `@TheBoomerDev` en GitHub). Contribuciones: DCO (`git commit -s`) y ver [`CONTRIBUTING.md`](./CONTRIBUTING.md).
+**PolyForm Noncommercial 1.0.0** (ver [`LICENSE`](./LICENSE)): uso no comercial (investigación, estudio, proyectos personales, docencia y organismos sin ánimo de lucro) permitido bajo esos términos. **Cualquier uso comercial requiere una licencia separada negociada y por escrito con el titular** ([`COMMERCIAL-LICENSE.md`](./COMMERCIAL-LICENSE.md); contacto `@TheBoomerDev` en GitHub). Contribuciones: DCO (`git commit -s`) + CLA ([`CLA.md`](./CLA.md)). Seguridad: [`SECURITY.md`](./.github/SECURITY.md).
 
 ## Límites
 
